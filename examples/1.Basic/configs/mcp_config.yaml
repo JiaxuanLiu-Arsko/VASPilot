@@ -11,6 +11,7 @@ structure_path: your-path-to-this-example/mcp/downloads
 #Default INCAR settings for different VASP jobs.
 VASP_default_INCAR:
   relaxation:
+    ENCUT: 520
     NCORE: 4
     PREC: 'Accurate'
     ISMEAR: 0
@@ -27,6 +28,7 @@ VASP_default_INCAR:
     LWAVE: False
     LCHARG: True
   scf_nsoc: 
+    ENCUT: 520
     NCORE: 4
     PREC: 'Accurate'
     ISMEAR: 0
@@ -38,6 +40,7 @@ VASP_default_INCAR:
     NELM: 120
     MAGMOM: "5000*0"
   nscf_nsoc:
+    ENCUT: 520
     NCORE: 4
     PREC: 'Accurate'
     ISMEAR: 0
@@ -48,7 +51,10 @@ VASP_default_INCAR:
     LWAVE: True
     NELM: 120
     MAGMOM: "5000*0"
+    ICHARG: 11
+    ISTART: 1
   scf_soc: 
+    ENCUT: 520
     NCORE: 4
     PREC: 'Accurate'
     ISMEAR: 0
@@ -62,6 +68,7 @@ VASP_default_INCAR:
     NELM: 120
     MAGMOM: "5000*0"
   nscf_soc:
+    ENCUT: 520
     NCORE: 4
     PREC: 'Accurate'
     ISMEAR: 0
@@ -71,7 +78,7 @@ VASP_default_INCAR:
     LCHARG: True
     LWAVE: True
     ICHARG: 11
-    ISART: 1
+    ISTART: 1
     LSORBIT: True
     LORBIT: 11
     NELM: 120
