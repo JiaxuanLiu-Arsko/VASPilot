@@ -85,7 +85,19 @@ def main(config_path: str = None, port: int = 8933, host: str = "0.0.0.0"):
                     "band_gap": data.get("band_gap"),
                     "is_metal": data.get("is_metal")
                 })
-        return llm_friendly_result
+        return _to_builtin(llm_friendly_result)
+
+    def _to_builtin(obj):
+        """把 numpy 类型递归转成 Python 内置类型，以便 MCP 序列化"""
+        if isinstance(obj, dict):
+            return {k: _to_builtin(v) for k, v in obj.items()}
+        if isinstance(obj, (list, tuple)):
+            return [_to_builtin(v) for v in obj]
+        if isinstance(obj, np.ndarray):
+            return obj.tolist()
+        if isinstance(obj, np.generic):
+            return obj.item()
+        return obj
     @mcp.tool(name="vasp_relaxation")
     async def vasp_relaxation_tool(structure_path: str, incar_tags: Optional[Dict] = None, kpoint_num: Optional[tuple[int, int, int]] = None, potcar_map: Optional[Dict] = None) -> Dict[str, Any]:
         """
